@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article class="post-article">
+
+    <h1 class="post-title">{{ post.title }}</h1>
+
+    <p class="post-meta text-muted">
+        {{ post.author }}, {{ post.date.strftime('%d.%m.%Y') }}
+    </p>
+
+    <div class="post-image-wrap text-center my-3">
+        <img src="{{ url_for('static', filename='images/' + post.image_id) }}"
+             alt="{{ post.title }}"
+             class="post-image img-fluid">
+    </div>
+
+    <div class="post-text mt-4">
+        <p>{{ post.text }}</p>
+    </div>
+
+</article>
+
+<hr class="my-4">
+
+<!-- Comment form -->
+<section class="comment-form-section mb-4">
+    <h4 class="mb-3">Оставьте комментарий</h4>
+    <div class="card">
+        <div class="card-body">
+            <div class="mb-3">
+                <textarea class="form-control" rows="4" placeholder="Введите текст комментария..."></textarea>
+            </div>
+            <button type="button" class="btn btn-secondary">Отправить</button>
+        </div>
+    </div>
+</section>
+
+<!-- Comments list -->
+{% if post.comments %}
+<section class="comments-section">
+    <h4 class="mb-3">Комментарии</h4>
+
+    {% for comment in post.comments %}
+    <div class="media mb-4">
+        <img src="{{ url_for('static', filename='images/avatar.jpg') }}"
+             class="mr-3 rounded-circle comment-avatar me-3"
+             alt="Аватар">
+        <div class="media-body">
+            <h6 class="mt-0 mb-1 fw-bold">{{ comment.author }}</h6>
+            <p class="mb-2 text-muted comment-text">{{ comment.text }}</p>
+
+            {% if comment.replies %}
+                {% for reply in comment.replies %}
+                <div class="media mt-3 ms-4">
+                    <img src="{{ url_for('static', filename='images/avatar.jpg') }}"
+                         class="mr-3 rounded-circle comment-avatar-sm me-3"
+                         alt="Аватар">
+                    <div class="media-body">
+                        <h6 class="mt-0 mb-1 fw-bold">{{ reply.author }}</h6>
+                        <p class="mb-0 text-muted comment-text">{{ reply.text }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+    </div>
+    <hr>
+    {% endfor %}
+
+</section>
+{% endif %}
+
+{% endblock %}
